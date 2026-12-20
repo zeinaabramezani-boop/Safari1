@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="google" content="notranslate" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Speedy School Bag Challenge - Ms. Ramezanzadeh</title>
+  <style>
+    :root {
+      --bg1: #fff5f8;
+      --bg2: #eef8ff;
+      --card: #ffffff;
+      --primary: #7c9cff;
+      --primary-dark: #5b7be6;
+      --accent: #ff8fab;
+      --mint: #7ae5c5;
+      --yellow: #ffd166;
+      --text: #3d405b;
+      --muted: #7a7d9d;
+      --shadow: 0 12px 30px rgba(91, 123, 230, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, var(--bg1), var(--bg2));
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 720px;
+      background: var(--card);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      padding: 22px;
+      border: 3px solid #f2f4ff;
+      text-align: center;
+    }
+
+    .brand {
+      display: inline-block;
+      background: #f0f4ff;
+      color: var(--primary-dark);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 6px 0 10px;
+      font-size: 1.8rem;
+      color: var(--text);
+    }
+
+    .subtitle {
+      color: var(--muted);
+      margin-bottom: 20px;
+      font-size: 1rem;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      max-width: 340px;
+      padding: 14px 16px;
+      border: 2.5px solid #dfe6ff;
+      border-radius: 16px;
+      font-size: 1.05rem;
+      text-align: center;
+      outline: none;
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--primary);
+    }
+
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 18px;
+      padding: 14px 28px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 0 var(--primary-dark);
+      transition: transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 3px 0 var(--primary-dark);
+    }
+
+    .btn-sound {
+      background: #ffe999;
+      color: #5c4b00;
+      box-shadow: 0 5px 0 #e6c656;
+      padding: 10px 20px;
+      font-size: 1rem;
+      margin: 8px 0 14px;
+    }
+
+    .hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f8faff;
+      border-radius: 16px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .hearts {
+      color: #ff6b8b;
+      letter-spacing: 2px;
+      font-size: 1.1rem;
+    }
+
+    .stage-badge {
+      background: #e9fbf5;
+      color: #1f8a6e;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+    }
+
+    .prompt-box {
+      background: #fff9fb;
+      border: 2px dashed #ffd1df;
+      border-radius: 20px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .prompt-icon {
+      font-size: 2.8rem;
+      line-height: 1.2;
+      margin-top: 4px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .item-card {
+      background: #fafbff;
+      border: 3px solid #e7ecff;
+      border-radius: 22px;
+      padding: 16px 10px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 112px;
+    }
+
+    .item-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+    }
+
+    .item-card.selected {
+      border-color: var(--mint);
+      background: #effff9;
+      transform: scale(0.96);
+    }
+
+    .emoji {
+      font-size: 2.9rem;
+      line-height: 1;
+    }
+
+    .color-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      margin-top: 8px;
+      border: 2px solid rgba(0,0,0,0.12);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .feedback {
+      min-height: 28px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-top: 12px;
+      color: var(--primary-dark);
+    }
+
+    .curtain {
+      background: linear-gradient(135deg, #c7d6ff, #ffd6e4);
+      border-radius: 22px;
+      padding: 40px 20px;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--text);
+      margin: 12px 0;
+    }
+
+    .score-card {
+      background: #f8faff;
+      border: 3px solid #e3eaff;
+      border-radius: 22px;
+      padding: 20px;
+      margin: 16px 0;
+    }
+
+    .big-score {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin: 8px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="brand">Ms. Ramezanzadeh • Super Safari 3</div>
+
+    <!-- Start Screen -->
+    <div id="startScreen">
+      <h1>🎒 Speedy School Bag</h1>
+      <p class="subtitle">Listen, look, and tap the right school things!</p>
+      <input type="text" id="studentName" placeholder="Enter your full name" autocomplete="off" />
+      <br />
+      <button class="btn" id="startBtn">▶ Start Game</button>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="gameScreen" class="hidden">
+      <div class="hud">
+        <span id="playerLabel">Player</span>
+        <span class="stage-badge" id="stageLabel">Stage 1</span>
+        <span>⭐ <span id="scoreVal">0</span></span>
+        <span class="hearts" id="heartsVal">❤️❤️❤️</span>
+      </div>
+
+      <div class="prompt-box">
+        <button class="btn btn-sound" id="replayBtn">🔊 Listen Again</button>
+        <div id="visualHint" class="prompt-icon hidden"></div>
+      </div>
+
+      <div id="curtainBox" class="curtain hidden">👀 Close your eyes...</div>
+      <div id="board" class="grid"></div>
+      <div id="feedback" class="feedback"></div>
+    </div>
+
+    <!-- End Screen -->
+    <div id="endScreen" class="hidden">
+      <h1>🎉 Great Job!</h1>
+      <div class="score-card">
+        <div id="finalName" style="font-size:1.3rem; font-weight:700;"></div>
+        <div class="big-score" id="finalScore">0</div>
+        <div id="finalMsg" style="color:var(--muted); font-weight:600;"></div>
+        <div style="margin-top:14px; font-weight:700; color:var(--primary-dark);">
+          Teacher: Ms. Ramezanzadeh
+        </div>
+      </div>
+      <button class="btn" id="restartBtn">🔄 Play Again</button>
+    </div>
+  </div>
+
+  <script>
+    const ITEMS = [
+      { id: 'pencil', name: 'pencil', emoji: '✏️' },
+      { id: 'book', name: 'book', emoji: '📘' },
+      { id: 'bag', name: 'bag', emoji: '🎒' },
+      { id: 'ruler', name: 'ruler', emoji: '📏' },
+      { id: 'crayon', name: 'crayon', emoji: '🖍️' },
+      { id: 'scissors', name: 'scissors', emoji: '✂️' },
+      { id: 'desk', name: 'desk', emoji: '🪑' }
+    ];
+
+    const COLORS = [
+      { name: 'red', hex: '#ff6b6b' },
+      { name: 'blue', hex: '#4dabf7' },
+      { name: 'yellow', hex: '#ffd43b' },
+      { name: 'green', hex: '#69db7c' }
+    ];
+
+    let state = {
+      name: '',
+      score: 0,
+      hearts: 3,
+      round: 0,
+      totalRounds: 9,
+      currentPrompt: '',
+      target: null,
+      countNeeded: 0,
+      countPicked: 0,
+      locked: false,
+      audioCtx: null,
+      voices: []
+    };
+
+    const startScreen = document.getElementById('startScreen');
+    const gameScreen = document.getElementById('gameScreen');
+    const endScreen = document.getElementById('endScreen');
+    const board = document.getElementById('board');
+    const feedback = document.getElementById('feedback');
+    const visualHint = document.getElementById('visualHint');
+    const curtainBox = document.getElementById('curtainBox');
+
+    function loadVoices() {
+      if ('speechSynthesis' in window) {
+        state.voices = window.speechSynthesis.getVoices();
+      }
+    }
+    loadVoices();
+    if ('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function unlockAudio() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx && !state.audioCtx) {
+          state.audioCtx = new AudioCtx();
+        }
+        if (state.audioCtx && state.audioCtx.state === 'suspended') {
+          state.audioCtx.resume();
+        }
+      } catch (e) {}
+
+      try {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance('');
+          window.speechSynthesis.speak(u);
+        }
+      } catch (e) {}
+    }
+
+    function beep(freq, duration, type = 'sine') {
+      try {
+        if (!state.audioCtx) return;
+        const osc = state.audioCtx.createOscillator();
+        const gain = state.audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.15, state.audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, state.audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(state.audioCtx.destination);
+        osc.start();
+        osc.stop(state.audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function speak(text) {
+      state.currentPrompt = text;
+      if (!('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-US';
+        utter.rate = 0.85;
+        utter.pitch = 1.05;
+        const enVoice = state.voices.find(v => v.lang && v.lang.startsWith('en'));
+        if (enVoice) utter.voice = enVoice;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    function shuffle(arr) {
+      return [...arr].sort(() => Math.random() - 0.5);
+    }
+
+    function updateHud(stageText) {
+      document.getElementById('playerLabel').textContent = state.name;
+      document.getElementById('stageLabel').textContent = stageText;
+      document.getElementById('scoreVal').textContent = state.score;
+      document.getElementById('heartsVal').textContent = '❤️'.repeat(Math.max(0, state.hearts));
+    }
+
+    function startGame() {
+      const val = document.getElementById('studentName').value.trim();
+      if (!val) {
+        alert('Please enter your name first!');
+        return;
+      }
+      unlockAudio();
+      state.name = val;
+      state.score = 0;
+      state.hearts = 3;
+      state.round = 0;
+      startScreen.classList.add('hidden');
+      endScreen.classList.add('hidden');
+      gameScreen.classList.remove('hidden');
+      nextRound();
+    }
+
+    function endGame() {
+      gameScreen.classList.add('hidden');
+      endScreen.classList.remove('hidden');
+      document.getElementById('finalName').textContent = state.name;
+      document.getElementById('finalScore').textContent = `${state.score} ⭐`;
+      document.getElementById('finalMsg').textContent =
+        state.hearts > 0 ? 'Take a screenshot and send it to Ms. Ramezanzadeh!' : 'Nice try! Practice and play again!';
+    }
+
+    function nextRound() {
+      if (state.hearts <= 0 || state.round >= state.totalRounds) {
+        endGame();
+        return;
+      }
+      state.round++;
+      state.locked = false;
+      feedback.textContent = '';
+      visualHint.classList.add('hidden');
+      curtainBox.classList.add('hidden');
+      board.classList.remove('hidden');
+      board.innerHTML = '';
+
+      if (state.round <= 3) {
+        setupStage1();
+      } else if (state.round <= 6) {
+        setupStage2();
+      } else {
+        setupStage3();
+      }
+    }
+
+    // Stage 1: Listen & Tap
+    function setupStage1() {
+      updateHud(`Stage 1 • ${state.round}/3`);
+      const chosen = shuffle(ITEMS).slice(0, 4);
+      const target = chosen[Math.floor(Math.random() * chosen.length)];
+      state.target = target;
+
+      speak(`Touch the ${target.name}!`);
+
+      chosen.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'item-card';
+        card.innerHTML = `<div class="emoji">${item.emoji}</div>`;
+        card.onclick = () => {
+          if (state.locked) return;
+          state.locked = true;
+          if (item.id === target.id) {
+            state.score += 10;
+            beep(660, 0.2);
+            feedback.textContent = 'Awesome! ⭐';
+            setTimeout(nextRound, 900);
+          } else {
+            state.hearts--;
+            beep(220, 0.25, 'sawtooth');
+            feedback.textContent = 'Oops! Try again next one.';
+            setTimeout(nextRound, 1000);
+          }
+          updateHud(`Stage 1 • ${state.round}/3`);
+        };
+        board.appendChild(card);
+      });
+    }
+
+    // Stage 2: What's Missing?
+    function setupStage2() {
+      updateHud(`Stage 2 • ${state.round - 3}/3`);
+      const chosen = shuffle(ITEMS).slice(0, 4);
+      const missing = chosen[Math.floor(Math.random() * chosen.length)];
+      state.target = missing;
+      state.locked = true;
+
+      speak('Look carefully!');
+      chosen.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'item-card';
+        card.innerHTML = `<div class="emoji">${item.emoji}</div>`;
+        board.appendChild(card);
+      });
+
+      setTimeout(() => {
+        board.classList.add('hidden');
+        curtainBox.classList.remove('hidden');
+        speak('Close your eyes!');
+      }, 2400);
+
+      setTimeout(() => {
+        curtainBox.classList.add('hidden');
+        board.classList.remove('hidden');
+        board.innerHTML = '';
+        state.locked = false;
+        speak('What is missing?');
+
+        const distractors = shuffle(ITEMS.filter(i => i.id !== missing.id)).slice(0, 3);
+        const options = shuffle([missing, ...distractors]);
+
+        options.forEach(item => {
+          const card = document.createElement('div');
+          card.className = 'item-card';
+          card.innerHTML = `<div class="emoji">${item.emoji}</div>`;
+          card.onclick = () => {
+            if (state.locked) return;
+            state.locked = true;
+            if (item.id === missing.id) {
+              state.score += 15;
+              beep(780, 0.22);
+              feedback.textContent = 'You found it! ⭐';
+              setTimeout(nextRound, 950);
+            } else {
+              state.hearts--;
+              beep(220, 0.25, 'sawtooth');
+              feedback.textContent = 'Not that one!';
+              setTimeout(nextRound, 1000);
+            }
+            updateHud(`Stage 2 • ${state.round - 3}/3`);
+          };
+          board.appendChild(card);
+        });
+      }, 3900);
+    }
+
+    // Stage 3: Count & Tap
+    function setupStage3() {
+      updateHud(`Stage 3 • ${state.round - 6}/3`);
+      const targetItem = ITEMS[Math.floor(Math.random() * 5)];
+      const targetColor = COLORS[Math.floor(Math.random() * COLORS.length)];
+      const needed = Math.floor(Math.random() * 3) + 2; // 2 to 4
+
+      state.target = { item: targetItem, color: targetColor };
+      state.countNeeded = needed;
+      state.countPicked = 0;
+
+      const list = [];
+      for (let i = 0; i < needed; i++) {
+        list.push({ item: targetItem, color: targetColor, isTarget: true });
+      }
+      while (list.length < 8) {
+        const randItem = ITEMS[Math.floor(Math.random() * 5)];
+        const randColor = COLORS[Math.floor(Math.random() * COLORS.length)];
+        if (randItem.id === targetItem.id && randColor.name === targetColor.name) continue;
+        list.push({ item: randItem, color: randColor, isTarget: false });
+      }
+
+      speak(`Tap ${needed} ${targetColor.name} ${targetItem.name}s!`);
+
+      shuffle(list).forEach(entry => {
+        const card = document.createElement('div');
+        card.className = 'item-card';
+        card.innerHTML = `
+          <div class="emoji">${entry.item.emoji}</div>
+          <div class="color-dot" style="background:${entry.color.hex}"></div>
+        `;
+        card.onclick = () => {
+          if (state.locked || card.classList.contains('selected')) return;
+          if (entry.isTarget) {
+            card.classList.add('selected');
+            state.countPicked++;
+            beep(520 + state.countPicked * 70, 0.14);
+            speak(String(state.countPicked));
+            if (state.countPicked === state.countNeeded) {
+              state.locked = true;
+              state.score += 20;
+              feedback.textContent = 'Perfect counting! ⭐';
+              updateHud(`Stage 3 • ${state.round - 6}/3`);
+              setTimeout(nextRound, 950);
+            }
+          } else {
+            state.hearts--;
+            beep(220, 0.25, 'sawtooth');
+            feedback.textContent = 'Oops! Wrong item.';
+            updateHud(`Stage 3 • ${state.round - 6}/3`);
+            if (state.hearts <= 0) {
+              state.locked = true;
+              setTimeout(endGame, 800);
+            }
+          }
+        };
+        board.appendChild(card);
+      });
+    }
+
+    document.getElementById('startBtn').addEventListener('click', startGame);
+    document.getElementById('restartBtn').addEventListener('click', startGame);
+    document.getElementById('replayBtn').addEventListener('click', () => {
+      unlockAudio();
+      if (state.currentPrompt) speak(state.currentPrompt);
+    });
+  </script>
+</body>
+</html>
