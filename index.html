@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="google" content="notranslate" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Super Safari 3 – Unit 1 (3D Edition) | Ms. Ramezanzadeh</title>
+  <style>
+    :root {
+      --bg1: #fff0f6;
+      --bg2: #e6f7ff;
+      --bg3: #f3e8ff;
+      --card: rgba(255, 255, 255, 0.96);
+      --primary: #7c9cff;
+      --primary-dark: #4f6fe0;
+      --mint: #4cd4b0;
+      --mint-dark: #2ea889;
+      --yellow: #ffd166;
+      --yellow-dark: #e0ad38;
+      --text: #2f3352;
+      --muted: #6c7094;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, var(--bg1), var(--bg2), var(--bg3));
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 760px;
+      background: var(--card);
+      border-radius: 32px;
+      box-shadow:
+        0 20px 45px rgba(80, 100, 180, 0.16),
+        0 6px 0 rgba(210, 220, 255, 0.85),
+        inset 0 2px 0 #ffffff;
+      padding: 22px;
+      border: 3px solid #f0f3ff;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .brand {
+      display: inline-block;
+      background: linear-gradient(180deg, #f3f6ff, #e5ecff);
+      color: var(--primary-dark);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      margin-bottom: 10px;
+      box-shadow: inset 0 1px 0 #fff, 0 3px 0 #d5dfff;
+    }
+
+    h1 {
+      margin: 6px 0 8px;
+      font-size: 1.8rem;
+      letter-spacing: -0.3px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      margin-bottom: 18px;
+      font-size: 0.98rem;
+      font-weight: 600;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      max-width: 340px;
+      padding: 14px 16px;
+      border: 3px solid #dce4ff;
+      border-radius: 18px;
+      font-size: 1.08rem;
+      text-align: center;
+      outline: none;
+      margin-bottom: 18px;
+      color: var(--text);
+      background: #f9fbff;
+      box-shadow: inset 0 3px 6px rgba(90, 110, 180, 0.08);
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    .btn {
+      background: linear-gradient(180deg, #8faaff, var(--primary));
+      color: #fff;
+      border: none;
+      border-radius: 20px;
+      padding: 14px 30px;
+      font-size: 1.12rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 7px 0 var(--primary-dark), 0 12px 20px rgba(79, 111, 224, 0.25);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 3px 0 var(--primary-dark);
+    }
+
+    .btn-sound {
+      background: linear-gradient(180deg, #ffe58f, var(--yellow));
+      color: #5c4300;
+      box-shadow: 0 6px 0 var(--yellow-dark), 0 10px 18px rgba(224, 173, 56, 0.22);
+      padding: 11px 24px;
+      font-size: 1.02rem;
+    }
+
+    .btn-sound:active {
+      transform: translateY(3px);
+      box-shadow: 0 3px 0 var(--yellow-dark);
+    }
+
+    .hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(180deg, #f8faff, #eef3ff);
+      border-radius: 18px;
+      padding: 10px 16px;
+      margin-bottom: 14px;
+      font-weight: 800;
+      font-size: 0.94rem;
+      flex-wrap: wrap;
+      gap: 8px;
+      box-shadow: inset 0 1px 0 #fff, 0 3px 0 #dfe7ff;
+    }
+
+    .hearts {
+      color: #ff5d8f;
+      letter-spacing: 2px;
+      font-size: 1.1rem;
+    }
+
+    .stage-badge {
+      background: linear-gradient(180deg, #e7fff8, #d2f8ec);
+      color: #167a60;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      box-shadow: 0 2px 0 #b7ebd9;
+    }
+
+    .prompt-box {
+      background: linear-gradient(180deg, #fff8fb, #fff0f6);
+      border: 2.5px dashed #ffc2d4;
+      border-radius: 22px;
+      padding: 12px;
+      margin-bottom: 16px;
+    }
+
+    /* Part 1: 3D Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    .item-card {
+      background: linear-gradient(180deg, #ffffff, #f2f6ff);
+      border: 3px solid #e2eaff;
+      border-radius: 26px;
+      padding: 18px 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 132px;
+      box-shadow:
+        0 8px 0 #d5dffb,
+        0 14px 24px rgba(80, 100, 180, 0.12),
+        inset 0 2px 0 #ffffff;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+    }
+
+    .item-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+      box-shadow:
+        0 12px 0 #c7d5ff,
+        0 18px 28px rgba(80, 100, 180, 0.18),
+        inset 0 2px 0 #ffffff;
+    }
+
+    .item-card:active {
+      transform: translateY(4px);
+      box-shadow: 0 4px 0 #c7d5ff;
+    }
+
+    .item-svg {
+      width: 84px;
+      height: 84px;
+      filter: drop-shadow(0 8px 8px rgba(47, 51, 82, 0.2));
+      transition: transform 0.2s ease;
+    }
+
+    .item-card:hover .item-svg {
+      transform: scale(1.07) rotate(-2deg);
+    }
+
+    /* Part 2: Matching Numbers 1-10 */
+    .match-wrap {
+      display: grid;
+      grid-template-columns: 0.9fr 1.4fr;
+      gap: 14px;
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .match-card {
+      background: linear-gradient(180deg, #ffffff, #f4f7ff);
+      border: 3px solid #e1e9ff;
+      border-radius: 22px;
+      padding: 12px 10px;
+      cursor: pointer;
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 0 #d5dffb, inset 0 2px 0 #fff;
+      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+    }
+
+    .match-card:active {
+      transform: translateY(3px);
+      box-shadow: 0 3px 0 #d5dffb;
+    }
+
+    .num-card {
+      font-size: 2.1rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      text-shadow: 0 2px 0 rgba(255,255,255,0.9);
+    }
+
+    .shape-card {
+      flex-wrap: wrap;
+      gap: 4px;
+      font-size: 1.45rem;
+      line-height: 1.15;
+      padding: 10px 8px;
+    }
+
+    .match-card.selected {
+      border-color: var(--primary);
+      background: linear-gradient(180deg, #eef3ff, #dfe9ff);
+      box-shadow: 0 5px 0 var(--primary), 0 0 0 4px rgba(124, 156, 255, 0.22);
+    }
+
+    .match-card.matched {
+      border-color: var(--mint);
+      background: linear-gradient(180deg, #edfff9, #d5f9ee);
+      box-shadow: 0 4px 0 #a3e6d3;
+      opacity: 0.65;
+      pointer-events: none;
+    }
+
+    .feedback {
+      min-height: 30px;
+      font-weight: 800;
+      font-size: 1.08rem;
+      margin-top: 14px;
+      color: var(--primary-dark);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .score-card {
+      background: linear-gradient(180deg, #f9fbff, #eef3ff);
+      border: 3px solid #dfe7ff;
+      border-radius: 26px;
+      padding: 22px;
+      margin: 16px 0;
+      box-shadow: inset 0 2px 0 #fff, 0 8px 0 #d5dffb;
+    }
+
+    .big-score {
+      font-size: 3rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      margin: 8px 0;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+      100% { transform: scale(1); }
+    }
+    .pop {
+      animation: pop 0.3s ease;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="brand">Ms. Ramezanzadeh • Super Safari 3</div>
+
+    <!-- Start Screen -->
+    <div id="startScreen">
+      <h1>🎒 School Things & Numbers</h1>
+      <p class="subtitle">3D Listen & Find &nbsp;|&nbsp; Numbers 1–10 Match</p>
+      <input type="text" id="studentName" placeholder="Enter your full name" autocomplete="off" />
+      <br />
+      <button class="btn" id="startBtn">▶ Start Game</button>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="gameScreen" class="hidden">
+      <div class="hud">
+        <span id="playerLabel">Player</span>
+        <span class="stage-badge" id="stageLabel">Part 1</span>
+        <span>⭐ <span id="scoreVal">0</span></span>
+        <span class="hearts" id="heartsVal">❤️❤️❤️</span>
+      </div>
+
+      <div class="prompt-box" id="promptBox">
+        <button class="btn btn-sound" id="replayBtn">🔊 Listen Again</button>
+      </div>
+
+      <div id="listenBoard" class="grid"></div>
+
+      <div id="matchBoard" class="match-wrap hidden">
+        <div id="numbersCol" class="match-col"></div>
+        <div id="shapesCol" class="match-col"></div>
+      </div>
+
+      <div id="feedback" class="feedback"></div>
+    </div>
+
+    <!-- End Screen -->
+    <div id="endScreen" class="hidden">
+      <h1>🎉 Great Job!</h1>
+      <div class="score-card">
+        <div id="finalName" style="font-size:1.35rem; font-weight:800;"></div>
+        <div class="big-score" id="finalScore">0</div>
+        <div id="finalMsg" style="color:var(--muted); font-weight:700;"></div>
+        <div style="margin-top:14px; font-weight:800; color:var(--primary-dark);">
+          Teacher: Ms. Ramezanzadeh
+        </div>
+      </div>
+      <button class="btn" id="restartBtn">🔄 Play Again</button>
+    </div>
+  </div>
+
+  <script>
+    const ITEMS = ['bag', 'desk', 'eraser', 'chair', 'book', 'pencil'];
+    const COLORS = [
+      { name: 'red', hex: '#ff6b6b', light: '#ffadad', dark: '#d64545' },
+      { name: 'blue', hex: '#4dabf7', light: '#a5d8ff', dark: '#228be6' },
+      { name: 'pink', hex: '#ff8fab', light: '#ffc2d1', dark: '#e0577c' },
+      { name: 'yellow', hex: '#ffd43b', light: '#ffec99', dark: '#e6a800' },
+      { name: 'green', hex: '#69db7c', light: '#b2f2bb', dark: '#37b24d' },
+      { name: 'purple', hex: '#b197fc', light: '#d0bfff', dark: '#7950f2' }
+    ];
+
+    const SHAPE_EMOJIS = ['⭐', '🎈', '🍓', '🌼', '💎', '🧁', '🍩', '🍭', '🦋', '🌸'];
+
+    // Soft 3D Toy-Style SVG generator
+    function get3DItemSVG(item, c) {
+      const uid = `${item}_${c.name}_${Math.random().toString(36).slice(2, 6)}`;
+      switch (item) {
+        case 'bag':
+          return `<svg class="item-svg" viewBox="0 0 100 100">
+            <defs>
+              <linearGradient id="g_${uid}" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="${c.light}"/>
+                <stop offset="55%" stop-color="${c.hex}"/>
+                <stop offset="100%" stop-color="${c.dark}"/>
+              </linearGradient>
+            </defs>
+            <path d="M35 28 C35 10, 65 10, 65 28" fill="none" stroke="${c.dark}" stroke-width="8" stroke-linecap="round"/>
+            <rect x="20" y="30" width="60" height="58" rx="18" fill="${c.dark}"/>
+            <rect x="20" y="26" width="60" height="56" rx="18" fill="url(#g_${uid})"/>
+            <rect x="30" y="52" width="40" height="22" rx="9" fill="#ffffff" fill-opacity="0.32"/>
+            <rect x="30" y="50" width="40" height="5" rx="2.5" fill="#ffffff" fill-opacity="0.65"/>
+            <ellipse cx="34" cy="36" rx="10" ry="4.5" fill="#ffffff" fill-opacity="0.45"/>
+          </svg>`;
+        case 'desk':
+          return `<svg class="item-svg" viewBox="0 0 100 100">
+            <defs>
+              <linearGradient id="g_${uid}" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="${c.light}"/>
+                <stop offset="100%" stop-color="${c.hex}"/>
+              </linearGradient>
+            </defs>
+            <rect x="19" y="54" width="10" height="34" rx="4" fill="${c.dark}"/>
+            <rect x="71" y="54" width="10" height="34" rx="4" fill="${c.dark}"/>
+            <rect x="16" y="42" width="68" height="20" rx="5" fill="${c.dark}"/>
+            <rect x="18" y="40" width="64" height="16" rx="4" fill="${c.hex}"/>
+            <polygon points="10,40 24,26 76,26 90,40" fill="url(#g_${uid})"/>
+            <rect x="10" y="38" width="80" height="9" rx="4.5" fill="${c.hex}"/>
+            <rect x="16" y="39" width="38" height="3" rx="1.5" fill="#fff" fill-opacity="0.55"/>
+          </svg>`;
+        case 'eraser':
+          return `<svg class="item-svg" viewBox="0 0 100 100">
+            <defs>
+              <linearGradient id="g_${uid}" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="${c.light}"/>
+                <stop offset="100%" stop-color="${c.hex}"/>
+              </linearGradient>
+            </defs>
+            <g transform="rotate(-18 50 50)">
+              <rect x="16" y="38" width="68" height="34" rx="10" fill="${c.dark}"/>
+              <rect x="16" y="31" width="68" height="32" rx="10" fill="url(#g_${uid})"/>
+              <rect x="16" y="31" width="24" height="32" rx="9" fill="#ffffff"/>
+              <rect x="16" y="54" width="24" height="15" rx="6" fill="#d9e2ff"/>
+              <ellipse cx="56" cy="39" rx="14" ry="4" fill="#fff" fill-opacity="0.45"/>
+            </g>
+          </svg>`;
+        case 'chair':
+          return `<svg class="item-svg" viewBox="0 0 100 100">
+            <defs>
+              <linearGradient id="g_${uid}" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="${c.light}"/>
+                <stop offset="100%" stop-color="${c.hex}"/>
+              </linearGradient>
+            </defs>
+            <rect x="26" y="56" width="9" height="32" rx="4" fill="${c.dark}"/>
+            <rect x="65" y="56" width="9" height="32" rx="4" fill="${c.dark}"/>
+            <rect x="28" y="16" width="44" height="36" rx="10" fill="${c.dark}"/>
+            <rect x="28" y="14" width="44" height="33" rx="10" fill="url(#g_${uid})"/>
+            <rect x="20" y="50" width="60" height="14" rx="7" fill="${c.dark}"/>
+            <rect x="20" y="47" width="60" height="12" rx="6" fill="url(#g_${uid})"/>
+            <ellipse cx="44" cy="22" rx="12" ry="3.5" fill="#fff" fill-opacity="0.45"/>
+          </svg>`;
+        case 'book':
+          return `<svg class="item-svg" viewBox="0 0 100 100">
+            <defs>
+              <linearGradient id="g_${uid}" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="${c.light}"/>
+                <stop offset="100%" stop-color="${c.hex}"/>
+              </linearGradient>
+            </defs>
+            <rect x="22" y="18" width="58" height="68" rx="9" fill="${c.dark}"/>
+            <rect x="20" y="13" width="58" height="67" rx="9" fill="url(#g_${uid})"/>
+            <rect x="20" y="13" width="13" height="67" rx="6" fill="${c.dark}" fill-opacity="0.45"/>
+            <rect x="25" y="75" width="48" height="6" rx="3" fill="#ffffff"/>
+            <rect x="40" y="28" width="28" height="16" rx="5" fill="#ffffff" fill-opacity="0.8"/>
+            <ellipse cx="52" cy="19" rx="14" ry="3.5" fill="#fff" fill-opacity="0.4"/>
+          </svg>`;
+        case 'pencil':
+          return `<svg class="item-svg" viewBox="0 0 100 100">
+            <defs>
+              <linearGradient id="g_${uid}" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="${c.light}"/>
+                <stop offset="55%" stop-color="${c.hex}"/>
+                <stop offset="100%" stop-color="${c.dark}"/>
+              </linearGradient>
+            </defs>
+            <g transform="rotate(38 50 50)">
+              <rect x="38" y="14" width="24" height="12" rx="5" fill="#ff8fab"/>
+              <rect x="38" y="23" width="24" height="6" fill="#d0d7ee"/>
+              <rect x="38" y="29" width="24" height="44" fill="url(#g_${uid})"/>
+              <polygon points="38,73 62,73 50,91" fill="#ffe0b2"/>
+              <polygon points="45,83 55,83 50,91" fill="#3d405b"/>
+              <rect x="42" y="31" width="4" height="40" rx="2" fill="#ffffff" fill-opacity="0.4"/>
+            </g>
+          </svg>`;
+      }
+    }
+
+    let state = {
+      name: '',
+      score: 0,
+      hearts: 3,
+      part1Round: 0,
+      part1Total: 6,
+      matchBatch: 0, // 0 = first 5 numbers, 1 = next 5 numbers (covers all 1-10!)
+      allNumbersOrder: [],
+      currentPrompt: '',
+      locked: false,
+      selectedNum: null,
+      selectedNumEl: null,
+      matchedCount: 0,
+      audioCtx: null,
+      voices: []
+    };
+
+    const startScreen = document.getElementById('startScreen');
+    const gameScreen = document.getElementById('gameScreen');
+    const endScreen = document.getElementById('endScreen');
+    const promptBox = document.getElementById('promptBox');
+    const listenBoard = document.getElementById('listenBoard');
+    const matchBoard = document.getElementById('matchBoard');
+    const numbersCol = document.getElementById('numbersCol');
+    const shapesCol = document.getElementById('shapesCol');
+    const feedback = document.getElementById('feedback');
+
+    function loadVoices() {
+      if ('speechSynthesis' in window) state.voices = window.speechSynthesis.getVoices();
+    }
+    loadVoices();
+    if ('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function unlockAudio() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx && !state.audioCtx) state.audioCtx = new AudioCtx();
+        if (state.audioCtx && state.audioCtx.state === 'suspended') state.audioCtx.resume();
+      } catch (e) {}
+      try {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          window.speechSynthesis.speak(new SpeechSynthesisUtterance(''));
+        }
+      } catch (e) {}
+    }
+
+    function beep(freq, duration, type = 'sine') {
+      try {
+        if (!state.audioCtx) return;
+        const osc = state.audioCtx.createOscillator();
+        const gain = state.audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.14, state.audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, state.audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(state.audioCtx.destination);
+        osc.start();
+        osc.stop(state.audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function speak(text) {
+      state.currentPrompt = text;
+      if (!('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-US';
+        utter.rate = 0.82;
+        utter.pitch = 1.05;
+        const enVoice = state.voices.find(v => v.lang && v.lang.startsWith('en'));
+        if (enVoice) utter.voice = enVoice;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    function shuffle(arr) {
+      return [...arr].sort(() => Math.random() - 0.5);
+    }
+
+    function updateHud(stageText) {
+      document.getElementById('playerLabel').textContent = state.name;
+      document.getElementById('stageLabel').textContent = stageText;
+      document.getElementById('scoreVal').textContent = state.score;
+      document.getElementById('heartsVal').textContent = '❤️'.repeat(Math.max(0, state.hearts));
+    }
+
+    function startGame() {
+      const val = document.getElementById('studentName').value.trim();
+      if (!val) {
+        alert('Please enter your name first!');
+        return;
+      }
+      unlockAudio();
+      state.name = val;
+      state.score = 0;
+      state.hearts = 3;
+      state.part1Round = 0;
+      state.matchBatch = 0;
+      state.allNumbersOrder = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+      startScreen.classList.add('hidden');
+      endScreen.classList.add('hidden');
+      gameScreen.classList.remove('hidden');
+      promptBox.classList.remove('hidden');
+      listenBoard.classList.remove('hidden');
+      matchBoard.classList.add('hidden');
+      nextPart1Round();
+    }
+
+    function endGame() {
+      gameScreen.classList.add('hidden');
+      endScreen.classList.remove('hidden');
+      document.getElementById('finalName').textContent = state.name;
+      document.getElementById('finalScore').textContent = `${state.score} ⭐`;
+      document.getElementById('finalMsg').textContent =
+        state.hearts > 0
+          ? 'Take a screenshot and send it to Ms. Ramezanzadeh!'
+          : 'Nice try! Play again and get more stars!';
+    }
+
+    // PART 1: Listen to word or color + word (shuffled)
+    function nextPart1Round() {
+      if (state.hearts <= 0) return endGame();
+      if (state.part1Round >= state.part1Total) return startPart2Match();
+
+      state.part1Round++;
+      state.locked = false;
+      feedback.textContent = '';
+      listenBoard.innerHTML = '';
+      updateHud(`Part 1 • ${state.part1Round}/${state.part1Total}`);
+
+      const targetItem = ITEMS[Math.floor(Math.random() * ITEMS.length)];
+      const targetColor = COLORS[Math.floor(Math.random() * COLORS.length)];
+      const useColor = Math.random() > 0.25;
+      const targetPhrase = useColor ? `${targetColor.name} ${targetItem}` : targetItem;
+
+      const options = [{ item: targetItem, color: targetColor, isTarget: true }];
+      while (options.length < 4) {
+        const randItem = ITEMS[Math.floor(Math.random() * ITEMS.length)];
+        const randColor = COLORS[Math.floor(Math.random() * COLORS.length)];
+        if (!useColor && randItem === targetItem) continue;
+        if (options.some(o => o.item === randItem && o.color.name === randColor.name)) continue;
+        options.push({ item: randItem, color: randColor, isTarget: false });
+      }
+
+      speak(targetPhrase);
+
+      shuffle(options).forEach(opt => {
+        const card = document.createElement('div');
+        card.className = 'item-card';
+        card.innerHTML = get3DItemSVG(opt.item, opt.color);
+        card.onclick = () => {
+          if (state.locked) return;
+          state.locked = true;
+          if (opt.isTarget) {
+            state.score += 10;
+            beep(660, 0.18);
+            card.classList.add('pop');
+            feedback.textContent = 'Awesome! ⭐';
+          } else {
+            state.hearts--;
+            beep(220, 0.22, 'sawtooth');
+            feedback.textContent = 'Oops! Listen again next one.';
+          }
+          updateHud(`Part 1 • ${state.part1Round}/${state.part1Total}`);
+          setTimeout(nextPart1Round, 950);
+        };
+        listenBoard.appendChild(card);
+      });
+    }
+
+    // PART 2: Match Numbers 1-10 in two clean batches of 5
+    function startPart2Match() {
+      if (state.hearts <= 0) return endGame();
+      if (state.matchBatch >= 2) return endGame();
+
+      promptBox.classList.add('hidden');
+      listenBoard.classList.add('hidden');
+      matchBoard.classList.remove('hidden');
+      numbersCol.innerHTML = '';
+      shapesCol.innerHTML = '';
+      feedback.textContent = 'Tap a number to hear it, then match the shapes!';
+      state.selectedNum = null;
+      state.selectedNumEl = null;
+      state.matchedCount = 0;
+
+      const sliceStart = state.matchBatch * 5;
+      const batchNums = state.allNumbersOrder.slice(sliceStart, sliceStart + 5);
+      updateHud(`Part 2 • Set ${state.matchBatch + 1}/2 (1–10)`);
+
+      shuffle(batchNums).forEach(n => {
+        const card = document.createElement('div');
+        card.className = 'match-card num-card';
+        card.textContent = n;
+        card.onclick = () => {
+          if (card.classList.contains('matched')) return;
+          speak(String(n));
+          document.querySelectorAll('.num-card').forEach(el => el.classList.remove('selected'));
+          card.classList.add('selected');
+          state.selectedNum = n;
+          state.selectedNumEl = card;
+        };
+        numbersCol.appendChild(card);
+      });
+
+      shuffle(batchNums).forEach((n, idx) => {
+        const emoji = SHAPE_EMOJIS[(sliceStart + idx) % SHAPE_EMOJIS.length];
+        const card = document.createElement('div');
+        card.className = 'match-card shape-card';
+        card.textContent = emoji.repeat(n);
+        card.onclick = () => {
+          if (card.classList.contains('matched')) return;
+          if (state.selectedNum === null) {
+            feedback.textContent = 'Tap a number first!';
+            return;
+          }
+          if (state.selectedNum === n) {
+            state.score += 15;
+            state.matchedCount++;
+            beep(720, 0.18);
+            feedback.textContent = 'Great match! ⭐';
+            state.selectedNumEl.classList.remove('selected');
+            state.selectedNumEl.classList.add('matched');
+            card.classList.add('matched');
+            state.selectedNum = null;
+            state.selectedNumEl = null;
+            updateHud(`Part 2 • Set ${state.matchBatch + 1}/2 (1–10)`);
+            if (state.matchedCount === batchNums.length) {
+              state.matchBatch++;
+              setTimeout(startPart2Match, 900);
+            }
+          } else {
+            state.hearts--;
+            beep(220, 0.22, 'sawtooth');
+            feedback.textContent = 'Count again! Try one more time.';
+            state.selectedNumEl.classList.remove('selected');
+            state.selectedNum = null;
+            state.selectedNumEl = null;
+            updateHud(`Part 2 • Set ${state.matchBatch + 1}/2 (1–10)`);
+            if (state.hearts <= 0) setTimeout(endGame, 800);
+          }
+        };
+        shapesCol.appendChild(card);
+      });
+    }
+
+    document.getElementById('startBtn').addEventListener('click', startGame);
+    document.getElementById('restartBtn').addEventListener('click', startGame);
+    document.getElementById('replayBtn').addEventListener('click', () => {
+      unlockAudio();
+      if (state.currentPrompt) speak(state.currentPrompt);
+    });
+  </script>
+</body>
+</html>
