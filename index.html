@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="google" content="notranslate" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Super Safari 3 – Unit 1 Game | Ms. Ramezanzadeh</title>
+  <style>
+    :root {
+      --bg1: #fff5f8;
+      --bg2: #eef8ff;
+      --card: #ffffff;
+      --primary: #7c9cff;
+      --primary-dark: #5b7be6;
+      --mint: #5dd3b3;
+      --mint-dark: #3ab393;
+      --pink: #ff8fab;
+      --text: #3d405b;
+      --muted: #7a7d9d;
+      --shadow: 0 12px 30px rgba(91, 123, 230, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, var(--bg1), var(--bg2));
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 740px;
+      background: var(--card);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      padding: 20px;
+      border: 3px solid #f2f4ff;
+      text-align: center;
+    }
+
+    .brand {
+      display: inline-block;
+      background: #f0f4ff;
+      color: var(--primary-dark);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 6px 0 8px;
+      font-size: 1.7rem;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      margin-bottom: 18px;
+      font-size: 0.98rem;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      max-width: 340px;
+      padding: 13px 16px;
+      border: 2.5px solid #dfe6ff;
+      border-radius: 16px;
+      font-size: 1.05rem;
+      text-align: center;
+      outline: none;
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--primary);
+    }
+
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 18px;
+      padding: 13px 26px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 0 var(--primary-dark);
+      transition: transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 3px 0 var(--primary-dark);
+    }
+
+    .btn-sound {
+      background: #ffe999;
+      color: #5c4b00;
+      box-shadow: 0 5px 0 #e6c656;
+      padding: 10px 22px;
+      font-size: 1rem;
+      margin: 4px 0 10px;
+    }
+
+    .hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f8faff;
+      border-radius: 16px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .hearts {
+      color: #ff6b8b;
+      letter-spacing: 2px;
+      font-size: 1.05rem;
+    }
+
+    .stage-badge {
+      background: #e9fbf5;
+      color: #1f8a6e;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+
+    .prompt-box {
+      background: #fff9fb;
+      border: 2px dashed #ffd1df;
+      border-radius: 20px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .item-card {
+      background: #fafbff;
+      border: 3px solid #e7ecff;
+      border-radius: 22px;
+      padding: 16px 10px;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 118px;
+    }
+
+    .item-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+
+    .item-svg {
+      width: 68px;
+      height: 68px;
+    }
+
+    /* Part 2: Matching Numbers */
+    .match-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 14px;
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .match-card {
+      background: #fafbff;
+      border: 3px solid #e7ecff;
+      border-radius: 20px;
+      padding: 14px 10px;
+      cursor: pointer;
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+    }
+
+    .num-card {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .shape-card {
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 1.55rem;
+      line-height: 1.1;
+    }
+
+    .match-card.selected {
+      border-color: var(--primary);
+      background: #edf2ff;
+      transform: scale(0.98);
+    }
+
+    .match-card.matched {
+      border-color: var(--mint);
+      background: #ebfff9;
+      opacity: 0.65;
+      pointer-events: none;
+    }
+
+    .feedback {
+      min-height: 28px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-top: 12px;
+      color: var(--primary-dark);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .score-card {
+      background: #f8faff;
+      border: 3px solid #e3eaff;
+      border-radius: 22px;
+      padding: 20px;
+      margin: 16px 0;
+    }
+
+    .big-score {
+      font-size: 2.7rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin: 8px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="brand">Ms. Ramezanzadeh • Super Safari 3</div>
+
+    <!-- Start Screen -->
+    <div id="startScreen">
+      <h1>🎒 School Things & Numbers</h1>
+      <p class="subtitle">Part 1: Listen & Find &nbsp;|&nbsp; Part 2: Match Numbers</p>
+      <input type="text" id="studentName" placeholder="Enter your full name" autocomplete="off" />
+      <br />
+      <button class="btn" id="startBtn">▶ Start Game</button>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="gameScreen" class="hidden">
+      <div class="hud">
+        <span id="playerLabel">Player</span>
+        <span class="stage-badge" id="stageLabel">Part 1</span>
+        <span>⭐ <span id="scoreVal">0</span></span>
+        <span class="hearts" id="heartsVal">❤️❤️❤️</span>
+      </div>
+
+      <div class="prompt-box" id="promptBox">
+        <button class="btn btn-sound" id="replayBtn">🔊 Listen Again</button>
+      </div>
+
+      <div id="listenBoard" class="grid"></div>
+
+      <div id="matchBoard" class="match-wrap hidden">
+        <div id="numbersCol" class="match-col"></div>
+        <div id="shapesCol" class="match-col"></div>
+      </div>
+
+      <div id="feedback" class="feedback"></div>
+    </div>
+
+    <!-- End Screen -->
+    <div id="endScreen" class="hidden">
+      <h1>🎉 Great Job!</h1>
+      <div class="score-card">
+        <div id="finalName" style="font-size:1.3rem; font-weight:700;"></div>
+        <div class="big-score" id="finalScore">0</div>
+        <div id="finalMsg" style="color:var(--muted); font-weight:600;"></div>
+        <div style="margin-top:14px; font-weight:700; color:var(--primary-dark);">
+          Teacher: Ms. Ramezanzadeh
+        </div>
+      </div>
+      <button class="btn" id="restartBtn">🔄 Play Again</button>
+    </div>
+  </div>
+
+  <script>
+    const ITEMS = ['bag', 'desk', 'eraser', 'chair', 'book', 'pencil'];
+    const COLORS = [
+      { name: 'red', hex: '#ff6b6b' },
+      { name: 'blue', hex: '#4dabf7' },
+      { name: 'pink', hex: '#ff8fab' },
+      { name: 'yellow', hex: '#ffd43b' },
+      { name: 'green', hex: '#69db7c' },
+      { name: 'purple', hex: '#b197fc' }
+    ];
+
+    const SHAPE_EMOJIS = ['⭐', '🎈', '✏️', '📘', '🍎', '🌼'];
+
+    function getItemSVG(item, color) {
+      switch (item) {
+        case 'bag':
+          return `<svg class="item-svg" viewBox="0 0 100 100">
+            <path d="M35 28 C35 12, 65 12, 65 28" fill="none" stroke="#444" stroke-width="6" stroke-linecap="round"/>
+            <rect x="20" y="28" width="60" height="58" rx="16" fill="${color}" stroke="#3d405b" stroke-width="4"/>
+            <rect x="30" y="54" width="40" height="22" rx="8" fill="#ffffff" fill-opacity="0.35" stroke="#3d405b" stroke-width="3"/>
+          </svg>`;
+        case 'desk':
+          return `<svg class="item-svg" viewBox="0 0 100 100">
+            <rect x="12" y="34" width="76" height="14" rx="4" fill="${color}" stroke="#3d405b" stroke-width="4"/>
+            <rect x="20" y="48" width="60" height="16" rx="3" fill="${color}" fill-opacity="0.7" stroke="#3d405b" stroke-width="3"/>
+            <line x1="22" y1="64" x2="22" y2="86" stroke="#3d405b" stroke-width="6" stroke-linecap="round"/>
+            <line x1="78" y1="64" x2="78" y2="86" stroke="#3d405b" stroke-width="6" stroke-linecap="round"/>
+          </svg>`;
+        case 'eraser':
+          return `<svg class="item-svg" viewBox="0 0 100 100">
+            <g transform="rotate(-20 50 50)">
+              <rect x="18" y="36" width="64" height="32" rx="8" fill="${color}" stroke="#3d405b" stroke-width="4"/>
+              <rect x="18" y="36" width="22" height="32" rx="6" fill="#ffffff" stroke="#3d405b" stroke-width="4"/>
+            </g>
+          </svg>`;
+        case 'chair':
+          return `<svg class="item-svg" viewBox="0 0 100 100">
+            <rect x="28" y="16" width="44" height="34" rx="6" fill="${color}" stroke="#3d405b" stroke-width="4"/>
+            <rect x="24" y="50" width="52" height="12" rx="5" fill="${color}" stroke="#3d405b" stroke-width="4"/>
+            <line x1="30" y1="62" x2="30" y2="86" stroke="#3d405b" stroke-width="6" stroke-linecap="round"/>
+            <line x1="70" y1="62" x2="70" y2="86" stroke="#3d405b" stroke-width="6" stroke-linecap="round"/>
+          </svg>`;
+        case 'book':
+          return `<svg class="item-svg" viewBox="0 0 100 100">
+            <rect x="22" y="16" width="56" height="68" rx="8" fill="${color}" stroke="#3d405b" stroke-width="4"/>
+            <rect x="22" y="16" width="12" height="68" rx="4" fill="#3d405b" fill-opacity="0.22"/>
+            <rect x="42" y="30" width="26" height="16" rx="4" fill="#fff" fill-opacity="0.7"/>
+          </svg>`;
+        case 'pencil':
+          return `<svg class="item-svg" viewBox="0 0 100 100">
+            <g transform="rotate(40 50 50)">
+              <rect x="40" y="16" width="20" height="54" rx="3" fill="${color}" stroke="#3d405b" stroke-width="4"/>
+              <polygon points="40,70 60,70 50,88" fill="#ffe0b2" stroke="#3d405b" stroke-width="4"/>
+              <polygon points="46,81 54,81 50,88" fill="#3d405b"/>
+              <rect x="40" y="12" width="20" height="8" rx="2" fill="#ff8fab" stroke="#3d405b" stroke-width="3"/>
+            </g>
+          </svg>`;
+      }
+    }
+
+    let state = {
+      name: '',
+      score: 0,
+      hearts: 3,
+      part1Round: 0,
+      part1Total: 6,
+      currentPrompt: '',
+      locked: false,
+      selectedNum: null,
+      selectedNumEl: null,
+      matchedCount: 0,
+      matchTotal: 5,
+      audioCtx: null,
+      voices: []
+    };
+
+    const startScreen = document.getElementById('startScreen');
+    const gameScreen = document.getElementById('gameScreen');
+    const endScreen = document.getElementById('endScreen');
+    const promptBox = document.getElementById('promptBox');
+    const listenBoard = document.getElementById('listenBoard');
+    const matchBoard = document.getElementById('matchBoard');
+    const numbersCol = document.getElementById('numbersCol');
+    const shapesCol = document.getElementById('shapesCol');
+    const feedback = document.getElementById('feedback');
+
+    function loadVoices() {
+      if ('speechSynthesis' in window) {
+        state.voices = window.speechSynthesis.getVoices();
+      }
+    }
+    loadVoices();
+    if ('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function unlockAudio() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx && !state.audioCtx) state.audioCtx = new AudioCtx();
+        if (state.audioCtx && state.audioCtx.state === 'suspended') state.audioCtx.resume();
+      } catch (e) {}
+
+      try {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance('');
+          window.speechSynthesis.speak(u);
+        }
+      } catch (e) {}
+    }
+
+    function beep(freq, duration, type = 'sine') {
+      try {
+        if (!state.audioCtx) return;
+        const osc = state.audioCtx.createOscillator();
+        const gain = state.audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.14, state.audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, state.audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(state.audioCtx.destination);
+        osc.start();
+        osc.stop(state.audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function speak(text) {
+      state.currentPrompt = text;
+      if (!('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-US';
+        utter.rate = 0.82;
+        utter.pitch = 1.05;
+        const enVoice = state.voices.find(v => v.lang && v.lang.startsWith('en'));
+        if (enVoice) utter.voice = enVoice;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    function shuffle(arr) {
+      return [...arr].sort(() => Math.random() - 0.5);
+    }
+
+    function updateHud(stageText) {
+      document.getElementById('playerLabel').textContent = state.name;
+      document.getElementById('stageLabel').textContent = stageText;
+      document.getElementById('scoreVal').textContent = state.score;
+      document.getElementById('heartsVal').textContent = '❤️'.repeat(Math.max(0, state.hearts));
+    }
+
+    function startGame() {
+      const val = document.getElementById('studentName').value.trim();
+      if (!val) {
+        alert('Please enter your name first!');
+        return;
+      }
+      unlockAudio();
+      state.name = val;
+      state.score = 0;
+      state.hearts = 3;
+      state.part1Round = 0;
+      startScreen.classList.add('hidden');
+      endScreen.classList.add('hidden');
+      gameScreen.classList.remove('hidden');
+      promptBox.classList.remove('hidden');
+      listenBoard.classList.remove('hidden');
+      matchBoard.classList.add('hidden');
+      nextPart1Round();
+    }
+
+    function endGame() {
+      gameScreen.classList.add('hidden');
+      endScreen.classList.remove('hidden');
+      document.getElementById('finalName').textContent = state.name;
+      document.getElementById('finalScore').textContent = `${state.score} ⭐`;
+      document.getElementById('finalMsg').textContent =
+        state.hearts > 0
+          ? 'Take a screenshot and send it to Ms. Ramezanzadeh!'
+          : 'Nice try! Play again and get more stars!';
+    }
+
+    // PART 1: Listen to ONLY the word or color + word (e.g. "blue pencil", "red bag", "eraser")
+    function nextPart1Round() {
+      if (state.hearts <= 0) return endGame();
+      if (state.part1Round >= state.part1Total) {
+        return startPart2Match();
+      }
+      state.part1Round++;
+      state.locked = false;
+      feedback.textContent = '';
+      listenBoard.innerHTML = '';
+      updateHud(`Part 1 • ${state.part1Round}/${state.part1Total}`);
+
+      const targetItem = ITEMS[Math.floor(Math.random() * ITEMS.length)];
+      const targetColor = COLORS[Math.floor(Math.random() * COLORS.length)];
+      const useColor = Math.random() > 0.25; // mostly color + item like "blue pencil", sometimes single word
+
+      const targetPhrase = useColor ? `${targetColor.name} ${targetItem}` : targetItem;
+      const options = [{ item: targetItem, color: targetColor, isTarget: true }];
+
+      while (options.length < 4) {
+        const randItem = ITEMS[Math.floor(Math.random() * ITEMS.length)];
+        const randColor = COLORS[Math.floor(Math.random() * COLORS.length)];
+        const duplicate = options.some(o => o.item === randItem && o.color.name === randColor.name);
+        if (!useColor && randItem === targetItem) continue;
+        if (!duplicate) {
+          options.push({ item: randItem, color: randColor, isTarget: false });
+        }
+      }
+
+      speak(targetPhrase);
+
+      shuffle(options).forEach(opt => {
+        const card = document.createElement('div');
+        card.className = 'item-card';
+        card.innerHTML = getItemSVG(opt.item, opt.color.hex);
+        card.onclick = () => {
+          if (state.locked) return;
+          state.locked = true;
+          if (opt.isTarget) {
+            state.score += 10;
+            beep(660, 0.18);
+            feedback.textContent = 'Awesome! ⭐';
+          } else {
+            state.hearts--;
+            beep(220, 0.22, 'sawtooth');
+            feedback.textContent = 'Oops! Listen carefully next one.';
+          }
+          updateHud(`Part 1 • ${state.part1Round}/${state.part1Total}`);
+          setTimeout(nextPart1Round, 950);
+        };
+        listenBoard.appendChild(card);
+      });
+    }
+
+    // PART 2: Match Numbers with Shapes (click number to hear it)
+    function startPart2Match() {
+      if (state.hearts <= 0) return endGame();
+      promptBox.classList.add('hidden');
+      listenBoard.classList.add('hidden');
+      matchBoard.classList.remove('hidden');
+      numbersCol.innerHTML = '';
+      shapesCol.innerHTML = '';
+      feedback.textContent = 'Tap a number to hear it, then match the shapes!';
+      state.selectedNum = null;
+      state.selectedNumEl = null;
+      state.matchedCount = 0;
+
+      const nums = shuffle([1, 2, 3, 4, 5, 6]).slice(0, state.matchTotal);
+      updateHud('Part 2 • Numbers Match');
+
+      shuffle(nums).forEach(n => {
+        const card = document.createElement('div');
+        card.className = 'match-card num-card';
+        card.textContent = n;
+        card.onclick = () => {
+          if (card.classList.contains('matched')) return;
+          speak(String(n));
+          document.querySelectorAll('.num-card').forEach(el => el.classList.remove('selected'));
+          card.classList.add('selected');
+          state.selectedNum = n;
+          state.selectedNumEl = card;
+        };
+        numbersCol.appendChild(card);
+      });
+
+      shuffle(nums).forEach((n, idx) => {
+        const emoji = SHAPE_EMOJIS[idx % SHAPE_EMOJIS.length];
+        const card = document.createElement('div');
+        card.className = 'match-card shape-card';
+        card.textContent = emoji.repeat(n);
+        card.onclick = () => {
+          if (card.classList.contains('matched')) return;
+          if (state.selectedNum === null) {
+            feedback.textContent = 'Tap a number first!';
+            return;
+          }
+          if (state.selectedNum === n) {
+            state.score += 15;
+            state.matchedCount++;
+            beep(720, 0.18);
+            feedback.textContent = 'Great match! ⭐';
+            state.selectedNumEl.classList.remove('selected');
+            state.selectedNumEl.classList.add('matched');
+            card.classList.add('matched');
+            state.selectedNum = null;
+            state.selectedNumEl = null;
+            updateHud('Part 2 • Numbers Match');
+            if (state.matchedCount === state.matchTotal) {
+              setTimeout(endGame, 900);
+            }
+          } else {
+            state.hearts--;
+            beep(220, 0.22, 'sawtooth');
+            feedback.textContent = 'Count again! Try one more time.';
+            state.selectedNumEl.classList.remove('selected');
+            state.selectedNum = null;
+            state.selectedNumEl = null;
+            updateHud('Part 2 • Numbers Match');
+            if (state.hearts <= 0) {
+              setTimeout(endGame, 800);
+            }
+          }
+        };
+        shapesCol.appendChild(card);
+      });
+    }
+
+    document.getElementById('startBtn').addEventListener('click', startGame);
+    document.getElementById('restartBtn').addEventListener('click', startGame);
+    document.getElementById('replayBtn').addEventListener('click', () => {
+      unlockAudio();
+      if (state.currentPrompt) speak(state.currentPrompt);
+    });
+  </script>
+</body>
+</html>
